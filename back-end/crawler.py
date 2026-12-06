@@ -1,12 +1,11 @@
 from datetime import datetime, timezone
-from collections import deque, defaultdict
+from collections import defaultdict
 from pathlib import Path
 import json
 import os
 import pickle
 import time
 import urllib.parse
-from urllib.parse import urljoin, urlparse, urlunparse
 import urllib.request
 from urllib.error import HTTPError
 
@@ -350,14 +349,14 @@ def getLiveViewCount(clientID: str, accessToken: str, gameID: str, maxPages: int
     return totalViewers
 
 # Save game records 
-def append_games_jsonl(records: list[dict], path: Path = IGDB_DIR / "games.jsonl") -> None:
+def appendGamesJson1(records: list[dict], path: Path = IGDB_DIR / "games.jsonl") -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
         for rec in records:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def load_json_cache(path: Path) -> dict:
+def loadjsonCache(path: Path) -> dict:
     if not path.exists():
         return {}
     with path.open("r", encoding="utf-8") as f:
@@ -365,11 +364,11 @@ def load_json_cache(path: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def save_json_cache(cache: dict, path: Path) -> None:
+def savejsonCache(cache: dict, path: Path) -> None:
     with path.open("w", encoding="utf-8") as f:
         json.dump(cache, f, indent=2, ensure_ascii=False)
 
-def build_game_adjacency(games: list[dict], max_neighbors_per_node: int = 15, log_every: int = 1000,) -> dict[str, list[str]]:
+def buildAdjacencyMatrix(games: list[dict], max_neighbors_per_node: int = 15, log_every: int = 1000,) -> dict[str, list[str]]:
     # Build a directed adjacency list connecting games that share developers or genres.
     by_dev: dict[str, list[str]] = defaultdict(list)
     by_genre: dict[str, list[str]] = defaultdict(list)
@@ -422,8 +421,8 @@ def runDataPipeline(
 ) -> None:
     loadenvFile()
 
-    opencritic_cache = load_json_cache(OPENCRITIC_CACHE_PATH)
-    twitch_cache = load_json_cache(TWITCH_CACHE_PATH)
+    opencritic_cache = loadjsonCache(OPENCRITIC_CACHE_PATH)
+    twitch_cache = loadjsonCache(TWITCH_CACHE_PATH)
 
     token = getTwitchToken(client_id, client_secret)
     raw_games = fetchIGDBGamesPlayed(
@@ -454,8 +453,8 @@ def runDataPipeline(
         )
 
         if idx % cache_save_interval == 0:
-            save_json_cache(twitch_cache, TWITCH_CACHE_PATH)
-            save_json_cache(opencritic_cache, OPENCRITIC_CACHE_PATH)
+            savejsonCache(twitch_cache, TWITCH_CACHE_PATH)
+            savejsonCache(opencritic_cache, OPENCRITIC_CACHE_PATH)
 
     games_path = IGDB_DIR / "games.jsonl"
     games_path.parent.mkdir(parents=True, exist_ok=True)
@@ -463,13 +462,13 @@ def runDataPipeline(
         for rec in normalized_games:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    save_json_cache(twitch_cache, TWITCH_CACHE_PATH)
-    save_json_cache(opencritic_cache, OPENCRITIC_CACHE_PATH)
+    savejsonCache(twitch_cache, TWITCH_CACHE_PATH)
+    savejsonCache(opencritic_cache, OPENCRITIC_CACHE_PATH)
 
     # Build and save adjacencyMatrix + visited into backend/data/crawl/crawlState.pkl
     crawl_dir = DATA_DIR / "crawl"
     crawl_dir.mkdir(parents=True, exist_ok=True)
-    adjacency = build_game_adjacency(normalized_games)
+    adjacency = buildAdjacencyMatrix(normalized_games)
     visited = set(adjacency.keys())
 
     with (crawl_dir / "crawlState.pkl").open("wb") as f:
@@ -487,10 +486,3 @@ if __name__ == "__main__":
             "TWITCH_CLIENT_SECRET in back-end/.env or the project .env file."
         )
     runDataPipeline(tw_client_id, tw_client_secret, target_total=100_000, max_enrichment_games=100_000, cache_save_interval=100)
-        
-        
-
-        
-        
-        
-    

@@ -11,3 +11,4 @@ wheels/
 
 # Twitch API and Secret Keys
 .env
+back-end/index/
