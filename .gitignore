@@ -12,3 +12,6 @@ wheels/
 # Twitch API and Secret Keys
 .env
 back-end/index/
+
+# Bench search
+bench_search.py
