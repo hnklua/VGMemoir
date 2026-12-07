@@ -1,0 +1,3 @@
+## Credits & Third-Party Licenses
+
+- **OpenCritic Scraper:** Adapted from `<opencritic-scraper>` by `<omkarcloud>` (`https://github.com/omkarcloud/opencritic-scraper.git`), licensed under the [MIT License](OPENCRITIC_SCRAPER_LICENSE.md).
