@@ -1109,6 +1109,7 @@ dependencies = [
     { name = "pandas" },
     { name = "python-dotenv" },
     { name = "scipy" },
+    { name = "uvicorn" },
     { name = "whoosh" },
 ]
 
@@ -1121,6 +1122,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "scipy", specifier = ">=1.18.1" },
+    { name = "uvicorn", specifier = ">=0.54.0" },
     { name = "whoosh", specifier = ">=2.7.4" },
 ]
 

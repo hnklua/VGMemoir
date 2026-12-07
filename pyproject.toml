@@ -16,6 +16,7 @@ dependencies = [
     "whoosh>=2.7.4",
     "jsonlines>=4.0.0",
     "scipy>=1.18.1",
+    "uvicorn>=0.54.0",
 ]
 
 [project.scripts]
