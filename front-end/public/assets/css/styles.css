@@ -1,0 +1,260 @@
+:root {
+  --ink: #202034;
+  --muted: #6f7084;
+  --accent: #6755d9;
+  --page: #f6f6fb;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+body > .navbar, body > h1, body > input {
+  display: none !important;
+}
+
+.collection-page {
+  min-height: 100vh;
+}
+
+.collection-header {
+  padding: 1rem 0 0.5rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.filter-panel {
+  background: #fff;
+  border: 1px solid #e9e8f1;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(37, 33, 76, 0.05);
+}
+
+.form-label {
+  color: #424256;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #a49bea;
+  box-shadow: 0 0 0 0.2rem rgba(103, 85, 217, 0.14);
+}
+
+.sort-select {
+  width: auto;
+  min-width: 10rem;
+}
+
+.game-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e9e8f1;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 1rem rgba(37, 33, 76, 0.045);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.7rem 1.5rem rgba(37, 33, 76, 0.1);
+}
+
+.game-cover {
+  display: flex;
+  min-height: 126px;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.cover-violet {
+  background: linear-gradient(135deg, #6f55d9, #c17ae5);
+}
+
+.cover-blue {
+  background: linear-gradient(135deg, #2459a6, #65c4d3);
+}
+
+.cover-orange {
+  background: linear-gradient(135deg, #b84d35, #f2a44a);
+}
+
+.cover-green {
+  background: linear-gradient(135deg, #236b5c, #92bd69);
+}
+
+.cover-pink {
+  background: linear-gradient(135deg, #9a477e, #ef9ca2);
+}
+
+.cover-indigo {
+  background: linear-gradient(135deg, #343e88, #7f8ee2);
+}
+
+.cover-gold {
+  background: linear-gradient(135deg, #80602b, #e3bf62);
+}
+
+.cover-teal {
+  background: linear-gradient(135deg, #176c7a, #61c5ad);
+}
+
+.game-card-body {
+  padding: 1rem;
+}
+
+.game-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.game-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.status-badge {
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  background: #f0efff;
+  color: #5746bd;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.empty-state {
+  border: 1px dashed #d8d6e4;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card {
+    transition: none;
+  }
+}
+
+.search-results-page {
+  min-height: 100vh;
+}
+
+.back-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.results-header {
+  max-width: 52rem;
+}
+
+.results-filter-panel {
+  position: sticky;
+  top: 1rem;
+  border: 1px solid #e9e8f1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgba(37, 33, 76, 0.05);
+}
+
+.search-result-card {
+  height: 100%;
+  border: 1px solid #e9e8f1;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 1rem rgba(37, 33, 76, 0.045);
+}
+
+.search-result-card .game-title {
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.release-year {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  background: #f0efff;
+  color: #5746bd;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.console-list {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.search-results-page .empty-state {
+  padding: 3rem 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .results-filter-panel {
+    position: static;
+  }
+}
+
+.favorite-toggle {
+  flex: 0 0 auto;
+}
+
+.game-details-page {
+  min-height: 100vh;
+}
+
+.game-detail-card {
+  overflow: hidden;
+  border: 1px solid #e9e8f1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgba(37, 33, 76, 0.05);
+}
+
+.game-description {
+  max-width: 52rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.game-detail-list {
+  max-width: 52rem;
+  border-top: 1px solid #ecebf2;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #ecebf2;
+}
+
+.detail-row dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.detail-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+
