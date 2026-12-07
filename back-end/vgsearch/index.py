@@ -157,11 +157,18 @@ class PageRank:
         return self.PRCache
         
     # Query logic 
-    def search(self, fieldName, queryString, limit = 10, minValue=None):
+    def search(self, fieldName, queryString, limit = 10, page=1, minValue=None):
+        # Page results and result limits 
+        page = max(1, int(page or 1))
+        limit = max(1, int(limit or 10))
+        offset = (page - 1) * limit
         
         # Computer pagerank scores 
         prScores = self.computePagerank(itr=45)
         maxPR = max(prScores.values(), default=1.0) or 1.0
+        
+        # Get results so later pages have reanked and duplicate items are purged
+        candidateLimit = max((offset + limit) * 3, 50)
         
         with self.index.searcher() as searcher:
             if fieldName in self.schema:
@@ -169,7 +176,7 @@ class PageRank:
             else:
                 parser = MultifieldParser(["title", "Genres", "Developer", "Platforms"], self.index.schema, group=OrGroup)
             query = parser.parse(queryString)
-            results = searcher.search(query, limit=limit * 3)
+            results = searcher.search(query, limit=candidateLimit)
              
             # Format results and assign pagerank score (This feels like it doesn't work for this project)
             formattedResults = []
@@ -206,10 +213,8 @@ class PageRank:
             if dedup_key and dedup_key not in seenKeys:
                 seenKeys.add(dedup_key)
                 cleanResults.append(item)
-            if len(cleanResults) >= limit:
-                break
 
-        return cleanResults
+        return cleanResults[offset : offset + limit]
     
 # Main Loop 
 if __name__ == "__main__":

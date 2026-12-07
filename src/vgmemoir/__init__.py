@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from contextlib import asynccontextmanager
 import importlib.util
 from pathlib import Path
-from fastapi import FastAPI
+from fastapi import FastAPI, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 # src/vgmemoir/__init__.py -> src/vgmemoir -> src -> VGMemoir (repo root)
@@ -55,10 +55,20 @@ def health():
 def search(
     field: str = "title",
     q: str = "",
-    limit: int = 10,
+    limit: int = Query(default=10, ge=1, le=100),
+    page: int = Query(default=1, ge=1),
     minValue: float | None = None,
 ):
     engine = getattr(app.state, "engine", None)
     if engine is None:
-        return {"results": []}
-    return {"results": engine.search(field, q, limit=limit, minValue=minValue)}
+        return {"results": [],
+                "page": page,
+                "limit": limit,
+                "has_next": False,
+        }
+    items = engine.search(field, q, limit=limit, page=page, minValue=minValue)
+    return {
+        "results": 0,
+        "page": 0,
+        "limit": limit,
+        "has_next": len(items) == limit}
