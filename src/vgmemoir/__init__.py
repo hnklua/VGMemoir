@@ -61,14 +61,17 @@ def search(
 ):
     engine = getattr(app.state, "engine", None)
     if engine is None:
-        return {"results": [],
-                "page": page,
-                "limit": limit,
-                "has_next": False,
+        return {
+            "results": [],
+            "page": page,
+            "limit": limit,
+            "has_next": False,
         }
+
     items = engine.search(field, q, limit=limit, page=page, minValue=minValue)
     return {
-        "results": 0,
-        "page": 0,
+        "results": items,
+        "page": page,
         "limit": limit,
-        "has_next": len(items) == limit}
+        "has_next": len(items) == limit,
+    }
