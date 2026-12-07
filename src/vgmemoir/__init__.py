@@ -68,7 +68,7 @@ def search(
         }
     items = engine.search(field, q, limit=limit, page=page, minValue=minValue)
     return {
-        "results": 0,
-        "page": 0,
+        "results": items,
+        "page": page,
         "limit": limit,
         "has_next": len(items) == limit}
