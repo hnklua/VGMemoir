@@ -1,6 +1,16 @@
 let searchGames = [];
 let showingFavorites = false;
 
+let currentPage = 1;
+let hasNextPage = false;
+let loadingResults = false;
+const resultsPerPage = 20;
+
+const pagination = document.querySelector("#pagination");
+const previousPageButton = document.querySelector("#previous-page");
+const nextPageButton = document.querySelector("#next-page");
+const pageNumber = document.querySelector("#page-number");
+
 const resultsSearchForm = document.querySelector("#results-search-form");
 const resultsSearchInput = document.querySelector("#results-search");
 const searchResultsContainer = document.querySelector("#search-results");
@@ -23,7 +33,7 @@ yearFilter.value = initialParams.get("year") || "";
 
 const sortOrder = initialParams.get("sort") || "relevance";
 
-resultsSearchInput.placeholder = "Search by game title...";
+resultsSearchInput.placeholder = "Search games, consoles, or genres...";
 
 // prevent text from being interpreted as HTML
 function escapeHTML(value) {
@@ -178,15 +188,32 @@ function applyFilters() {
     renderSearchCards(filteredGames);
 }
 
+// update pagination buttons
+function updatePagination() {
+    pageNumber.textContent = "Page " + currentPage;
+
+    previousPageButton.disabled =
+        loadingResults || currentPage === 1;
+
+    nextPageButton.disabled =
+        loadingResults || !hasNextPage;
+
+    pagination.classList.toggle("d-none", showingFavorites);
+}
+
 // request games from backend
 async function loadSearchResults() {
     showingFavorites = false;
     favoritesViewButton.textContent = "My favorites";
+    loadingResults = true;
+    hasNextPage = false;
+    updatePagination();
 
     const params = new URLSearchParams();
-    params.set("field", "title");
+    params.set("field", "all");
     params.set("q", resultsSearchInput.value.trim());
-    params.set("limit", "10");
+    params.set("limit", String(resultsPerPage));
+    params.set("page", String(currentPage));
 
     params.set("console", consoleFilter.value);
     params.set("genre", genreFilter.value);
@@ -213,6 +240,12 @@ async function loadSearchResults() {
 
         const payload = await response.json();
 
+        if (!Array.isArray(payload.results)) {
+            throw new Error("Invalid search results");
+        }
+
+        hasNextPage = payload.has_next === true;
+
         searchGames = (payload.results || []).map((game) => ({
             ...game,
             id: game.gameID,
@@ -232,17 +265,52 @@ async function loadSearchResults() {
             </div>
         `;
     }
+
+    finally {
+        loadingResults = false;
+        updatePagination();
+    }
 }
 
 // submit a new search
 resultsSearchForm.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    if (loadingResults) {
+        return;
+    }
+
+    currentPage = 1;
     loadSearchResults();
+});
+
+// go to previous page
+previousPageButton.addEventListener("click", () => {
+    if (currentPage > 1 && !loadingResults) {
+        currentPage--;
+        loadSearchResults();
+        window.scrollTo(0, 0);
+    }
+});
+
+// go to next page
+nextPageButton.addEventListener("click", () => {
+    if (hasNextPage && !loadingResults) {
+        currentPage++;
+        loadSearchResults();
+        window.scrollTo(0, 0);
+    }
 });
 
 // switch between favorites and search results
 favoritesViewButton.addEventListener("click", () => {
+
+    if (loadingResults) {
+        return;
+    }
+
     showingFavorites = !showingFavorites;
+    updatePagination();
 
     favoritesViewButton.textContent = showingFavorites
         ? "Back to results"
