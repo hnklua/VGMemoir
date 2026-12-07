@@ -219,7 +219,7 @@ class PageRank:
 # Main Loop 
 if __name__ == "__main__":
     # Search engine 
-    searchEngine = PageRank(indexDir="index", crawlDir="data/igdb/games.jsonl", statePath="data/crawl/crawlState.pkl")
+    searchEngine = PageRank(indexDir="back-end/index", crawlDir="back-end/data/igdb/games.jsonl", statePath="back-end/data/crawl/crawlState.pkl")
     # Initalize documents 
     searchEngine.initializeRecords()
     
